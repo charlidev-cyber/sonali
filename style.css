@@ -1,0 +1,148 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.heart-float{
+  position:absolute;
+  font-size:18px;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+  will-change:transform;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh) scale(0.5)}
+  to{transform:translateY(-10vh) scale(1.2)}
+}
+
+.card{
+  background:white;
+  width:94%;
+  max-width:440px;
+  padding:28px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,0.3);
+  animation:zoomIn 1.3s ease;
+  position:relative;
+}
+
+@keyframes zoomIn{
+  from{opacity:0; transform:scale(0.7)}
+  to{opacity:1; transform:scale(1)}
+}
+
+.photo{
+  width:clamp(160px, 50vw, 220px);
+  height:clamp(210px, 62vw, 280px);
+  margin:0 auto 14px;
+  border-radius:26px;
+  padding:5px;
+  background:linear-gradient(45deg,#ff6f91,#ff9671,#ffc75f,#f9f871);
+  animation:borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow{
+  0%{filter:hue-rotate(0deg)}
+  100%{filter:hue-rotate(360deg)}
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+h1{
+  color:#ff4f81;
+  margin-bottom:8px;
+  font-size:clamp(24px, 5vw, 36px);
+}
+
+.line{
+  font-size:clamp(14px, 2vw, 16px);
+  color:#444;
+  margin:10px 0;
+  opacity:0;
+  animation:fadeUp 1s forwards;
+}
+
+.line:nth-child(3){animation-delay:1s}
+.line:nth-child(4){animation-delay:2s}
+.line:nth-child(5){animation-delay:3s}
+.line:nth-child(6){animation-delay:4s}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.big-heart{
+  font-size:clamp(32px, 6vw, 56px);
+  animation:pulse 1s infinite;
+  margin:8px 0;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.4)}
+}
+
+button{
+  margin-top:12px;
+  padding:clamp(10px, 1.6vw, 12px) clamp(18px, 2.4vw, 24px);
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4f81,#ff8c94);
+  color:white;
+  font-size:clamp(14px, 2vw, 16px);
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+#compliment{
+  margin-top:14px;
+  font-size:clamp(14px, 2vw, 16px);
+  color:#333;
+  min-height:40px;
+}
+
+.end{
+  margin-top:18px;
+  font-size:14px;
+  color:#777;
+}
+
+@media (prefers-reduced-motion: reduce){
+  body{animation:none}
+  .heart-float{animation:none}
+  .big-heart{animation:none}
+  .photo{animation:none}
+  .line{animation:none; opacity:1}
+}
